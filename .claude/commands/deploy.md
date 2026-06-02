@@ -75,7 +75,7 @@ Spawn the **security** agent to review deployment artifacts:
 
 **If security agent flags VETO triggers → STOP. Report blockers to user.**
 
-Write to `.claude/scratchpad/security-review.md`.
+Return the complete security review as your final message, then use the Write tool to persist it to `.claude/scratchpad/security-review.md`.
 
 ### Phase 4: Documentation
 
@@ -84,7 +84,7 @@ Update relevant docs:
 - README setup instructions
 - Environment configuration
 
-Write to `.claude/scratchpad/implementation-log.md`.
+Return the complete documentation as your final message, then use the Write tool to persist it to `.claude/scratchpad/implementation-log.md`.
 
 ## Progress Reporting
 

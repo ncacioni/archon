@@ -37,15 +37,22 @@ Spawn 5 reviewers **simultaneously** using the **qa** and **security** agents wi
 
 | Reviewer | Agent | Scope | Output |
 |----------|-------|-------|--------|
-| **security-reviewer** | security | STRIDE threat model, OWASP Top 10, veto triggers (hardcoded secrets, injection, auth bypass, deprecated crypto) | `.claude/scratchpad/review-security.md` |
-| **performance-reviewer** | qa | N+1 queries, algorithmic complexity (O(n²)+), unnecessary I/O, bundle size regressions | `.claude/scratchpad/review-performance.md` |
-| **architecture-reviewer** | qa | Clean Architecture compliance (dependency direction), layer violations, coupling, cohesion | `.claude/scratchpad/review-architecture.md` |
-| **test-reviewer** | qa | Coverage gaps, missing edge cases, test pyramid balance, missing regression tests | `.claude/scratchpad/review-tests.md` |
-| **quality-reviewer** | qa | Code smell, duplication, naming clarity, cyclomatic complexity, error handling completeness | `.claude/scratchpad/review-quality.md` |
+| **security-reviewer** | security | STRIDE threat model, OWASP Top 10, veto triggers (hardcoded secrets, injection, auth bypass, deprecated crypto) | return findings as final message |
+| **performance-reviewer** | qa | N+1 queries, algorithmic complexity (O(n²)+), unnecessary I/O, bundle size regressions | return findings as final message |
+| **architecture-reviewer** | qa | Clean Architecture compliance (dependency direction), layer violations, coupling, cohesion | return findings as final message |
+| **test-reviewer** | qa | Coverage gaps, missing edge cases, test pyramid balance, missing regression tests | return findings as final message |
+| **quality-reviewer** | qa | Code smell, duplication, naming clarity, cyclomatic complexity, error handling completeness | return findings as final message |
 
-**Parallelism**: spawn all 5 simultaneously. Each receives only its specific scope — do not give a reviewer the full review brief.
+**Parallelism**: spawn all 5 simultaneously. Each receives only its specific scope — do not give a reviewer the full review brief. Each reviewer returns its findings as raw markdown in its final message — do NOT instruct them to write to disk.
 
-Report after all 5 complete: how many findings each reviewer flagged, any blockers found.
+After all 5 complete, the orchestrator persists each result using the Write tool:
+- `review-security.md` → `.claude/scratchpad/review-security.md`
+- `review-performance.md` → `.claude/scratchpad/review-performance.md`
+- `review-architecture.md` → `.claude/scratchpad/review-architecture.md`
+- `review-tests.md` → `.claude/scratchpad/review-tests.md`
+- `review-quality.md` → `.claude/scratchpad/review-quality.md`
+
+Report after all 5 are persisted: how many findings each reviewer flagged, any blockers found.
 
 ### Phase 2: Consolidation
 
@@ -56,7 +63,7 @@ Read all 5 scratchpad files and consolidate findings into a single report:
 3. **Sort by severity**: P0 first, then P1, then P2
 4. **Attribute**: note which reviewer(s) caught each finding
 
-Write consolidated report to `.claude/scratchpad/review-consolidated.md`.
+Use the Write tool to persist the consolidated report to `.claude/scratchpad/review-consolidated.md`.
 
 ### Phase 3: Present Report
 

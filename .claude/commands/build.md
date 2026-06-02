@@ -110,7 +110,7 @@ Read `.claude/scratchpad/agent-map.json` for ALL subsequent phases. When a phase
 
 ### Phase 1: Analysis
 
-Explore the codebase to understand current state. Read relevant files, check existing patterns, identify integration points. Write findings to `.claude/scratchpad/analysis.md`.
+Explore the codebase to understand current state. Read relevant files, check existing patterns, identify integration points. Return the complete analysis as your final message, then use the Write tool to persist it to `.claude/scratchpad/analysis.md`.
 
 ### Phase 2: Architecture (L/XL only)
 
@@ -130,7 +130,7 @@ Spawn the **architect** agent. Produce an ADD (Architectural Design Document) wi
 9. Deployment & Infrastructure
 10. Consequences
 
-Write to `.claude/scratchpad/add.md`.
+Return the complete ADD as your final message, then use the Write tool to persist it to `.claude/scratchpad/add.md`.
 
 ### Phase 3: Specification (M/L/XL)
 
@@ -138,7 +138,7 @@ Write to `.claude/scratchpad/add.md`.
 node .archon/runtime/session-continuity.js update build phase-3 "Specification (OpenAPI/schema)"
 ```
 
-Spawn the **spec-writer** agent. Produce specs appropriate to the feature (OpenAPI, DB schema, domain model, etc.). Write to `.claude/scratchpad/spec.md`.
+Spawn the **spec-writer** agent. Produce specs appropriate to the feature (OpenAPI, DB schema, domain model, etc.). Return the complete spec as your final message, then use the Write tool to persist it to `.claude/scratchpad/spec.md`.
 
 ### Phase 4: Security Review
 
@@ -146,7 +146,7 @@ Spawn the **security** agent. Review the ADD and/or specs for security issues us
 
 **If security agent flags VETO triggers → STOP. Report blockers to user. Do NOT proceed to implementation.**
 
-Write to `.claude/scratchpad/security-review.md`.
+Return the complete security review as your final message, then use the Write tool to persist it to `.claude/scratchpad/security-review.md`.
 
 ### Phase 5: Implementation
 
@@ -169,7 +169,7 @@ Select agent(s) based on affected areas:
 - **5b — Parallel execution**: spawn remaining agents in parallel (**frontend** uses 5a API contracts, **data** uses 5a domain models)
 - **5c — Integration check**: verify cross-layer contracts are honored (API responses match frontend expectations, data schema matches domain entities)
 
-Implement according to specs and ADD. Write implementation log to `.claude/scratchpad/implementation-log.md`.
+Implement according to specs and ADD. Return a summary of what was implemented as your final message, then use the Write tool to persist the implementation log to `.claude/scratchpad/implementation-log.md`.
 
 ### Phase 6: QA
 
@@ -183,7 +183,7 @@ Spawn the **qa** agent. Run tests, code review, architecture compliance check.
 
 **If QA fails → loop back to Phase 5 (max 3 iterations). After 3 failures, escalate to user.**
 
-Write to `.claude/scratchpad/qa-review.md`.
+Return the complete QA review as your final message, then use the Write tool to persist it to `.claude/scratchpad/qa-review.md`.
 
 After QA completes:
 ```
@@ -197,7 +197,7 @@ node .archon/runtime/session-continuity.js complete-phase build phase-6 "QA pass
 node .archon/runtime/session-continuity.js complete build --clear
 ```
 
-Spawn the **devops** agent. Produce PR summary, update relevant docs, changelog entry if needed. Write to `.claude/scratchpad/pr-summary.md`.
+Spawn the **devops** agent. Produce PR summary, update relevant docs, changelog entry if needed. Return the complete PR summary as your final message, then use the Write tool to persist it to `.claude/scratchpad/pr-summary.md`.
 
 ## Progress Reporting
 

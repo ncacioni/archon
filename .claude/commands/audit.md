@@ -41,7 +41,7 @@ Spawn the **security** agent to perform a full security audit:
 - **Authentication & authorization review**: token handling, session management, privilege escalation paths
 - **Data exposure check**: PII in logs, unencrypted sensitive fields, overly permissive API responses
 
-Write findings to `.claude/scratchpad/audit-security.md` with each finding containing: file path, line number, severity (P0/P1/P2), category, description, and recommended fix.
+Return the complete findings as your final message (each finding with: file path, line number, severity P0/P1/P2, category, description, recommended fix). Use the Write tool to persist to `.claude/scratchpad/audit-security.md`.
 
 ### Phase 2: Quality Audit
 
@@ -52,7 +52,7 @@ Spawn the **qa** agent to perform a full quality audit:
 - **Architecture compliance**: Clean Architecture dependency direction (inner layers must not import outer layers), port/adapter contract adherence, domain layer purity (zero external dependencies)
 - **SAST quality gates**: CVSS >= 9.0, hardcoded secrets, injection vulnerabilities, dependencies with CVE >= 7.0
 
-Write findings to `.claude/scratchpad/audit-quality.md` with each finding containing: file path, line number, severity (P0/P1/P2), category, description, and recommended fix.
+Return the complete findings as your final message (each finding with: file path, line number, severity P0/P1/P2, category, description, recommended fix). Use the Write tool to persist to `.claude/scratchpad/audit-quality.md`.
 
 ### Phase 3: Architecture Audit
 
@@ -63,7 +63,7 @@ Spawn the **architect** agent to perform a full architecture audit:
 - **Scalability review**: identify bottlenecks (synchronous calls that should be async, missing caching, N+1 queries), evaluate horizontal scaling readiness, assess state management
 - **API design review**: REST/GraphQL convention adherence, versioning strategy, pagination patterns, error response consistency
 
-Write findings to `.claude/scratchpad/audit-architecture.md` with each finding containing: file path, line number (if applicable), severity (P0/P1/P2), category, description, and recommended fix.
+Return the complete findings as your final message (each finding with: file path, line number if applicable, severity P0/P1/P2, category, description, recommended fix). Use the Write tool to persist to `.claude/scratchpad/audit-architecture.md`.
 
 ### Phase 4: Consolidated Report
 
@@ -87,7 +87,7 @@ Merge findings from all three audit phases into a single prioritized report.
    - **P2 Findings (Medium)**: fix when possible — code quality improvements, minor pattern deviations, documentation gaps
    - **Recommendations**: ordered action plan with estimated effort (S/M/L) for each item
 
-4. **Write** the consolidated report to `.claude/scratchpad/audit-report.md`
+4. **Write** the consolidated report to `.claude/scratchpad/audit-report.md` using the Write tool
 
 5. **If `--framework` flag is present**, also perform Archon framework audit:
    - Run `node .archon/runtime/integrity.js check` and report results

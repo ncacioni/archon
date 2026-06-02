@@ -60,7 +60,7 @@ Run all tests and report:
 - New tests added
 - Remaining coverage gaps
 
-Write to `.claude/scratchpad/qa-review.md`.
+Return the complete test results report as your final message, then use the Write tool to persist it to `.claude/scratchpad/qa-review.md`.
 
 ## Progress Reporting
 
