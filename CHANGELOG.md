@@ -1,3 +1,9 @@
+## [4.4.2](https://github.com/ncacioni/archon/compare/v4.4.1...v4.4.2) (2026-06-02)
+
+### Bug Fixes
+
+* delegate scratchpad writes to Write tool instead of Bash ([1af7b83](https://github.com/ncacioni/archon/commit/1af7b83d782b9132ad9ba02908c9ee050df6aa07))
+
 ## [4.4.1](https://github.com/ncacioni/archon/compare/v4.4.0...v4.4.1) (2026-05-09)
 
 ### Bug Fixes
