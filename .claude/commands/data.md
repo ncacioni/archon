@@ -48,7 +48,7 @@ Spawn the **data** agent to:
 - Produce ERD (Mermaid)
 - Classify data (public/internal/confidential/restricted)
 
-Write to `.claude/scratchpad/data-model.md`.
+Return the complete data model as your final message, then use the Write tool to persist it to `.claude/scratchpad/data-model.md`.
 
 ### Phase 2: Schema & Migration
 
@@ -58,7 +58,7 @@ The **data** agent produces:
 - Zero-downtime migration strategy if modifying existing tables
 - Indexing strategy (foreign keys, WHERE clause columns, GIN for JSONB)
 
-Write to `.claude/scratchpad/migration.md`.
+Return the complete schema and migration artifacts as your final message, then use the Write tool to persist them to `.claude/scratchpad/migration.md`.
 
 ### Phase 3: Pipeline Design
 
@@ -68,7 +68,7 @@ The **data** agent designs and implements:
 - **Snowflake**: warehouse sizing, cluster keys, streams + tasks for CDC
 - **Python**: pandas/polars/PySpark transformations, data validation (Great Expectations/Pandera)
 
-Write to `.claude/scratchpad/pipeline.md`.
+Return the complete pipeline design as your final message, then use the Write tool to persist it to `.claude/scratchpad/pipeline.md`.
 
 ### Phase 4: Security Review
 
@@ -80,7 +80,7 @@ Spawn the **security** agent to review:
 
 **If blockers found (unclassified PII, missing encryption, excessive permissions) → STOP.**
 
-Write to `.claude/scratchpad/security-review.md`.
+Return the complete security review as your final message, then use the Write tool to persist it to `.claude/scratchpad/security-review.md`.
 
 ### Phase 5: Quality Gates
 
@@ -90,7 +90,7 @@ The **data** agent implements:
 - SLA monitoring and freshness checks
 - Data lineage documentation
 
-Write to `.claude/scratchpad/data-quality.md`.
+Return the complete quality gates implementation as your final message, then use the Write tool to persist it to `.claude/scratchpad/data-quality.md`.
 
 ### Phase 6: QA
 
@@ -100,7 +100,7 @@ Spawn the **qa** agent to:
 - Validate test coverage on pipeline code
 - Review naming conventions and schema standards
 
-Write to `.claude/scratchpad/qa-review.md`.
+Return the complete QA review as your final message, then use the Write tool to persist it to `.claude/scratchpad/qa-review.md`.
 
 ## Progress Reporting
 

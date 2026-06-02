@@ -37,7 +37,7 @@ Spawn the **ml-engineer** agent to:
 - Establish baseline approach (heuristic or simple model)
 - Identify data requirements
 
-Write to `.claude/scratchpad/ml-problem.md`.
+Return the complete problem framing as your final message, then use the Write tool to persist it to `.claude/scratchpad/ml-problem.md`.
 
 ### Phase 1: Data Exploration
 
@@ -47,7 +47,7 @@ The **ml-engineer** agent performs:
 - Feature inventory: what's available, what's needed
 - Data volume and storage assessment
 
-Write to `.claude/scratchpad/ml-eda.md`.
+Return the complete EDA findings as your final message, then use the Write tool to persist them to `.claude/scratchpad/ml-eda.md`.
 
 ### Phase 2: Feature Engineering
 
@@ -57,7 +57,7 @@ The **ml-engineer** agent designs and implements:
 - Feature store design (if appropriate)
 - Data validation gates: schema, distribution drift, completeness
 
-Write to `.claude/scratchpad/ml-features.md`.
+Return the complete feature engineering artifacts as your final message, then use the Write tool to persist them to `.claude/scratchpad/ml-features.md`.
 
 ### Phase 3: Modeling & Evaluation
 
@@ -68,7 +68,7 @@ The **ml-engineer** agent:
 - Experiment tracking (MLflow/W&B)
 - Model comparison and selection
 
-Write to `.claude/scratchpad/ml-model.md`.
+Return the complete modeling report as your final message, then use the Write tool to persist it to `.claude/scratchpad/ml-model.md`.
 
 ### Phase 4: Security Review
 
@@ -80,7 +80,7 @@ Spawn the **security** agent to review:
 
 **If blockers found → STOP and report.**
 
-Write to `.claude/scratchpad/security-review.md`.
+Return the complete security review as your final message, then use the Write tool to persist it to `.claude/scratchpad/security-review.md`.
 
 ### Phase 5: MLOps Setup
 
@@ -91,7 +91,7 @@ The **ml-engineer** agent implements:
 - Retraining triggers and pipeline
 - Model card documentation
 
-Write to `.claude/scratchpad/ml-deploy.md`.
+Return the complete MLOps setup as your final message, then use the Write tool to persist it to `.claude/scratchpad/ml-deploy.md`.
 
 ### Phase 6: QA
 
@@ -101,7 +101,7 @@ Spawn the **qa** agent to:
 - Validate monitoring and alerting setup
 - Review model card completeness
 
-Write to `.claude/scratchpad/qa-review.md`.
+Return the complete QA review as your final message, then use the Write tool to persist it to `.claude/scratchpad/qa-review.md`.
 
 ## Progress Reporting
 

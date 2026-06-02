@@ -37,7 +37,7 @@ Spawn the **builder** agent to:
 - Identify affected code paths
 - Check for related issues in nearby code
 
-Write analysis to `.claude/scratchpad/analysis.md`.
+Return the complete analysis as your final message, then use the Write tool to persist it to `.claude/scratchpad/analysis.md`.
 
 ### Phase 2: Fix
 
@@ -46,7 +46,7 @@ The **builder** agent implements the fix:
 - Inline spec is sufficient — no formal spec needed for fixes
 - Ensure fix is backward-compatible
 
-Write implementation log to `.claude/scratchpad/implementation-log.md`.
+Return a summary of the fix as your final message, then use the Write tool to persist the implementation log to `.claude/scratchpad/implementation-log.md`.
 
 ### Phase 3: Regression Testing
 
@@ -56,7 +56,7 @@ Spawn the **qa** agent to:
 - Run existing tests to check for regressions
 - Confirm no architecture violations introduced
 
-Write to `.claude/scratchpad/qa-review.md`.
+Return the complete QA review as your final message, then use the Write tool to persist it to `.claude/scratchpad/qa-review.md`.
 
 ## Progress Reporting
 

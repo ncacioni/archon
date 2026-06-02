@@ -57,7 +57,7 @@ Spawn the **security** agent to perform a comprehensive review:
 
 4. **Dependency Audit** — check for known CVEs in dependencies
 
-Write findings to `.claude/scratchpad/security-review.md`.
+Return the complete findings as your final message, then use the Write tool to persist them to `.claude/scratchpad/security-review.md`.
 
 ### Phase 2: Architecture Review (if structural issues found)
 
@@ -67,7 +67,7 @@ Spawn the **architect** agent to review:
 - Authentication/authorization architecture
 - API security patterns
 
-Write to `.claude/scratchpad/add.md`.
+Return the complete architecture review as your final message, then use the Write tool to persist it to `.claude/scratchpad/add.md`.
 
 ### Phase 3: Remediation Plan
 

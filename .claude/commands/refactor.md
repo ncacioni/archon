@@ -37,7 +37,7 @@ Spawn the **architect** agent to:
 - Assess blast radius — what other code is affected by changes here
 - Check current test coverage on the affected code
 
-Write to `.claude/scratchpad/analysis.md`.
+Return the complete analysis as your final message, then use the Write tool to persist it to `.claude/scratchpad/analysis.md`.
 
 ### Phase 1: Refactoring Plan
 
@@ -47,7 +47,7 @@ The **architect** agent produces a plan:
 - Risk assessment per change (high/medium/low based on test coverage and coupling)
 - Intermediate checkpoints where tests should pass
 
-Write to `.claude/scratchpad/refactoring-plan.md`.
+Return the complete refactoring plan as your final message, then use the Write tool to persist it to `.claude/scratchpad/refactoring-plan.md`.
 
 ### Phase 2: Implementation
 
@@ -57,7 +57,7 @@ Spawn the **builder** agent to execute the refactoring plan:
 - Maintain backward compatibility unless explicitly breaking (in which case, update all callers)
 - Follow Clean Architecture: if moving code between layers, ensure dependency direction stays inward
 
-Write to `.claude/scratchpad/implementation-log.md`.
+Return a summary of the changes applied as your final message, then use the Write tool to persist the implementation log to `.claude/scratchpad/implementation-log.md`.
 
 ### Phase 3: Verification
 
@@ -70,7 +70,7 @@ Spawn the **qa** agent to verify:
 
 **If verification fails → loop back to Phase 2 (max 3 iterations). After 3 failures, escalate to user.**
 
-Write to `.claude/scratchpad/qa-review.md`.
+Return the complete verification report as your final message, then use the Write tool to persist it to `.claude/scratchpad/qa-review.md`.
 
 ## Progress Reporting
 

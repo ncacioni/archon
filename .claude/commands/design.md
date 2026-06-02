@@ -44,7 +44,7 @@ Spawn the **architect** agent to produce an ADD (Architectural Design Document):
 9. **Deployment & Infrastructure** — how it runs
 10. **Consequences** — positive, negative, risks
 
-Write to `.claude/scratchpad/add.md`.
+Return the complete ADD as your final message, then use the Write tool to persist it to `.claude/scratchpad/add.md`.
 
 ### Phase 2: Specifications
 
@@ -57,7 +57,7 @@ Spawn the **spec-writer** agent to produce formal specs based on the ADD:
 - **UI Wireframes** — if frontend involved
 - **Environment Config** — required variables and secrets
 
-Write to `.claude/scratchpad/spec.md`.
+Return the complete spec as your final message, then use the Write tool to persist it to `.claude/scratchpad/spec.md`.
 
 ### Phase 3: Security Review
 
@@ -68,7 +68,7 @@ Spawn the **security** agent to review the ADD and specs:
 
 **If blockers found → flag and revise ADD/specs before marking complete.**
 
-Write to `.claude/scratchpad/security-review.md`.
+Return the complete security review as your final message, then use the Write tool to persist it to `.claude/scratchpad/security-review.md`.
 
 ## Progress Reporting
 
