@@ -6,6 +6,7 @@
  */
 
 import fs from 'node:fs';
+import https from 'node:https';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -31,6 +32,30 @@ function getSourceVersion() {
   return pkg.version;
 }
 
+function fetchLatestRelease() {
+  return new Promise((resolve, reject) => {
+    const options = {
+      hostname: 'api.github.com',
+      path: '/repos/ncacioni/archon/releases/latest',
+      headers: { 'User-Agent': 'archon-cli' },
+    };
+    https.get(options, (res) => {
+      let body = '';
+      res.on('data', (chunk) => { body += chunk; });
+      res.on('end', () => {
+        try {
+          const data = JSON.parse(body);
+          const tag = data.tag_name;
+          if (!tag) return reject(new Error('No release tag found'));
+          resolve(tag.replace(/^v/, ''));
+        } catch (e) {
+          reject(e);
+        }
+      });
+    }).on('error', reject);
+  });
+}
+
 function detectInstalledVersion(cwd) {
   const installModePath = path.join(cwd, '.archon', 'install-mode.json');
   if (fs.existsSync(installModePath)) {
@@ -48,11 +73,11 @@ function detectInstalledVersion(cwd) {
   throw new Error('No Archon installation found. Run "archon init" first.');
 }
 
-function writeInstallMode(cwd, local) {
+function writeInstallMode(cwd, local, version) {
   const installModePath = path.join(cwd, '.archon', 'install-mode.json');
   const data = {
     mode: local ? 'local' : 'shared',
-    version: getSourceVersion(),
+    version: version ?? getSourceVersion(),
     installed_at: new Date().toISOString(),
   };
   fs.writeFileSync(installModePath, JSON.stringify(data, null, 2) + '\n', 'utf-8');
@@ -367,7 +392,7 @@ function updateGitignore(cwd, local = false) {
   console.log('  Updated: .gitignore');
 }
 
-function upgrade() {
+async function upgrade() {
   let installedVersion;
   try {
     installedVersion = detectInstalledVersion(CWD);
@@ -376,7 +401,13 @@ function upgrade() {
     process.exit(1);
   }
 
-  const sourceVersion = getSourceVersion();
+  let sourceVersion;
+  try {
+    sourceVersion = await fetchLatestRelease();
+  } catch {
+    // Fall back to package.json version if GitHub API is unreachable
+    sourceVersion = getSourceVersion();
+  }
 
   if (installedVersion === sourceVersion) {
     console.log(`Archon is already up to date (v${sourceVersion}).`);
@@ -489,7 +520,7 @@ function upgrade() {
   report.push('settings.local.json.example');
 
   // Write updated install-mode.json
-  writeInstallMode(CWD, local);
+  writeInstallMode(CWD, local, sourceVersion);
   report.push('install-mode.json');
 
   console.log(`\nArchon upgraded successfully: v${installedVersion} → v${sourceVersion}`);
@@ -508,7 +539,7 @@ if (process.argv[1] && import.meta.url === `file:///${process.argv[1].replace(/\
   if (subcommand === 'init' || !subcommand) {
     main(local);
   } else if (subcommand === 'upgrade') {
-    upgrade();
+    upgrade().catch((err) => { console.error(err.message); process.exit(1); });
   } else {
     console.error(`Unknown command: ${subcommand}\nUsage: npx github:ncacioni/archon [init|upgrade] [--local]`);
     process.exit(1);
