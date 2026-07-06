@@ -4,6 +4,6 @@
   "type": "module",
   "description": "Archon runtime — project state, scout, toolkits, maintenance",
   "dependencies": {
-    "js-yaml": "^4.1.0"
+    "js-yaml": "^5.2.1"
   }
 }
